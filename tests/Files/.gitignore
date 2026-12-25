@@ -7,3 +7,15 @@
 //and repository data will be stored
 
 //git add this stage will be done bt adding all changes in the current directory
+
+// git add .  with these all of them added in git
+
+
+
+
+// git init
+// git add .
+// git commit -m
+// git config --global user.email "mailid@gmail.com"
+//git remote add origin    we have to provide link so that we can push and pull data from github
+// git push -u origin main   it pushes local brach to main branch
