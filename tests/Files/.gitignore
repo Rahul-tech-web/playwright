@@ -19,3 +19,10 @@
 // git config --global user.email "mailid@gmail.com"
 //git remote add origin    we have to provide link so that we can push and pull data from github
 // git push -u origin main   it pushes local brach to main branch
+
+
+
+//git add .
+git commit -m "Initial commit"
+git branch -M main
+git push -u origin main
