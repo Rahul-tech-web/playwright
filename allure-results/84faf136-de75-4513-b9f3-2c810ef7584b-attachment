@@ -1,0 +1,46 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: reachingproduct.spec.js >> iterate
+- Location: tests\reachingproduct.spec.js:2:6
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+```
+Error: page.goto: Test timeout of 30000ms exceeded.
+Call log:
+  - navigating to "https://rahulshettyacademy.com/client", waiting until "load"
+
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | test.only('iterate', async({page}) => {
+> 3  |    await page.goto("https://rahulshettyacademy.com/client");
+     |               ^ Error: page.goto: Test timeout of 30000ms exceeded.
+  4  |    await  page.getByPlaceholder("email@example.com").fill("rahulmahankali10@gmail.com");
+  5  |    await page.getByPlaceholder("enter your passsword").fill("Rahul@123");
+  6  |    await page.getByRole("Button",{name: "Login"}).click();
+  7  |    await page.waitForLoadState("networkidle");
+  8  |    await page.locator(".card-body b").first().waitFor();
+  9  |    await page.locator(".card-body").filter({ hasText: "iphone 13 pro"}).getByRole("button",{name: "Add To Cart"}).click();
+  10 |     await page.getByRole("listitem").getByRole('button', {name: 'Cart'}).click();
+  11 |    await page.locator("div li").first().waitFor();
+  12 |    await expect(page.getByText("iphone 13 pro")).toBeVisible();
+  13 |    await page.getByRole("button",{name: "Checkout"}).click();
+  14 |    await page.getByPlaceholder("Select Country").pressSequentially("Ind");
+  15 |    await page.getByRole("button",{name:"India"}).click();
+  16 | 
+  17 | })
+```

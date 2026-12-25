@@ -1,0 +1,71 @@
+material on bom = n 
+material on bom = y
+
+mat1  p  mat a
+         mat b
+         mat c
+---------------------------------------------------------------------------------------------------------------------
+
+10010110   1441   P30_010 created case adding as a bom component to active bom of active material material on bom = Y 
+
+10118022   1441  header material
+
+----------------------------------------------------------------------------------------------------------------------
+
+10010114   1441   p34_010 created case adding as a bom component to active bom of active material material on bom = Y
+
+10009632   1441   header material
+
+-----------------------------------------------------------------------------------------------------------------------
+
+10010118   1441  p34_010 created case adding as a bom component to non active bom of active material material on bom = N
+
+10120864   1441  header material 
+
+-----------------------------------------------------------------------------------------------------------------------
+
+10010119   1441  p34_10 created case adding as a bom component to active bom of non active material material on bom = N
+
+10016958   1441  header material
+
+-------------------------------------------------------------------------------------------------------------------------
+
+
+System recommendation
+
+Material    plant   Material on bom    Material mov from last 12 mon   System recommendation       
+10000028    1001        N                        N                             Y
+10118102    1001        Y                        N                             N
+98761234    1001        N                        Y                             N
+
+-------------------------------------------------------------------------------------------------------------------------
+
+	
+
+Mat A    p1           2800        P34_010
+10161340              mat 1       this material is used another material of same plant   (10057778)----- flag should not be updated
+                      mat 2       this component is not used anywhere  (10075890)--- flag should be updated
+                      mat 3       this component is used in another material (10107350)--- flag should be updated 
+                      mat 4       this component is used in different plant  (10107351)---- flag should be updated
+                      mat 8   X   this component is not used any where (10107352)--- flag should not update
+                      mat 6       this component is used in inactive material but the bom component is yes (10069584)--- flag should be updated
+                      mat 7   X   this component is used  inactive material of different plant (1005538)---- flag should not update
+Mat B(active)  p1     2800
+10121763                      
+                              mat 1       this is active bom and active material (10057778)
+                              mat 3   X   this is not active bom and material is active (10107350)
+Mat c(inactive)  p1 2800
+10158992                      mat 6   X   (10069584)
+                              mat 7                  (1005538)
+Mat D(active)   p2  1362
+10060017                              mat 4 (10133290)
+   
+
+
+
+
+
+
+
+
+  

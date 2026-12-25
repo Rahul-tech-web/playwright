@@ -1,0 +1,9 @@
+/node-modules/
+/test-results/
+/playwright-report/
+/blob-report/
+
+//git init this initiates a new git repository in the current dictory it creates a hidden .git directory where all the git configuration
+//and repository data will be stored
+
+//git add this stage will be done bt adding all changes in the current directory

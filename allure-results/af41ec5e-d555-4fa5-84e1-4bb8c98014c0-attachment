@@ -1,0 +1,55 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: VisualTesting46.spec.js >> Visual Testing
+- Location: tests\VisualTesting46.spec.js:2:6
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+```
+Error: expect(page).toHaveScreenshot(expected) failed
+
+Timeout: 15000ms
+  Timeout 15000ms exceeded.
+
+  Snapshot: FullNamePicture.png
+
+Call log:
+  - Expect "toHaveScreenshot(FullNamePicture.png)" with timeout 15000ms
+    - generating new stable screenshot expectation
+  - taking page screenshot
+    - disabled all CSS animations
+  - waiting for fonts to load...
+  - fonts loaded
+  - Timeout 15000ms exceeded.
+
+```
+
+# Test source
+
+```ts
+  1  | import {expect, test} from '@playwright/test';
+  2  | test.only('Visual Testing', async({page})=>{
+  3  |     await page.goto("https://the-internet.herokuapp.com/tables", {
+  4  |         waitUntil: 'commit',
+  5  |         timeout: 60000
+  6  |     });
+> 7  |     await expect(page).toHaveScreenshot("FullNamePicture.png", { 
+     |                        ^ Error: expect(page).toHaveScreenshot(expected) failed
+  8  |   timeout: 15000 // Increases assertion timeout to 15 seconds
+  9  | });
+  10 | await expect(page).toHaveScreenshot("FullNamePicture.png",{fullPage:true}) // it will capture full page
+  11 | await expect(page).toHaveScreenshot("FullNamePicture.png",{maxDiffPixels:Number}) // indicates if any difference comes in the screenshot with the pixel telling playwright to ignore it
+  12 | 
+  13 | })
+  14 | 
+```

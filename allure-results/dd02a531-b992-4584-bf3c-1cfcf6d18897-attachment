@@ -1,0 +1,37 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: addingcart.spec.js >> addingcart
+- Location: tests\addingcart.spec.js:2:6
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+```
+Error: page.goto: Test timeout of 30000ms exceeded.
+Call log:
+  - navigating to "https://rahulshettyacademy.com/client", waiting until "load"
+
+```
+
+# Test source
+
+```ts
+  1 | import { test, expect } from '@playwright/test';
+  2 | test.only('addingcart', async({page}) => {
+> 3 |  await page.goto("https://rahulshettyacademy.com/client");
+    |             ^ Error: page.goto: Test timeout of 30000ms exceeded.
+  4 |  await page.getByPlaceholder("email@example.com").fill("rahulmahankali10@gmail.com");
+  5 |  await page.getByPlaceholder("enter your password").fill("Rahul@123");
+  6 |  await page.getByRole("button", {name: 'Login'}).click();
+  7 |  await page.locator(".card-body").filter({ hasText: "ZARA COAT 3" }).getByRole("button", {name:'Add To Cart'}).click();
+  8 | });
+```

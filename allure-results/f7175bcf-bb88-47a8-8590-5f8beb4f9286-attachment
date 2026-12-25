@@ -1,0 +1,59 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: order.spec.js >> login
+- Location: tests\order.spec.js:16:6
+
+# Error details
+
+```
+ReferenceError: loginResponse is not defined
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect, request } from '@playwright/test';
+  2  | 
+  3  | test.beforeAll( async()=> {
+  4  |    const apicontext =  await request.newContext();
+  5  |    const loginresponse = await apicontext.post("https://rahulshettyacademy.com/client/#/auth/login",{
+  6  |       data: {
+  7  |          userEmail: "rahulmahankali10@gmail.com", 
+  8  |          userPassword: "Rahul@123"
+  9  |       }
+  10 |    });
+> 11 |        expect(loginResponse.ok()).toBeTruthy();
+     |               ^ ReferenceError: loginResponse is not defined
+  12 |        const loginresponseJson = await loginresponse.json();
+  13 |        const token = loginresponseJson.token;
+  14 |        console.log(token);
+  15 | });
+  16 | test.only('login',async({page}) => {
+  17 |    await page.goto("https://rahulshettyacademy.com/client");
+  18 |    await page.locator("#userEmail").fill("rahulmahankali10@gmail.com");
+  19 |    await page.locator("#userPassword").fill("Rahul@123");
+  20 |    await page.locator('input[type="submit"]').click();
+  21 |    await page.waitForLoadState('networkidle');
+  22 |    await page.locator("button[routerlink*='myorders']").click();
+  23 |    const orders = "6a742c1085b8849b49312c2c";
+  24 |    const column = page.locator("tbody tr");
+  25 |    for(let i=0; i<await column.count(); i++){
+  26 |       const order=await column.locator("th").nth(i).textContent();
+  27 |       if(orders.includes(order))
+  28 |       {
+  29 |          await column.nth(i).locator("button").first().click();
+  30 |          break;
+  31 |       }
+  32 |    }
+  33 | 
+  34 | 
+  35 | 
+  36 | 
+  37 | });
+```
